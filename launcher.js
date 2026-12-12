@@ -9,9 +9,10 @@ const BOTS = [
     script: "index.js",
     maxMemMb: 96,
     tokenEnv: "COMMANDS_TOKEN",
-    mapEnv: (token) => ({
+    mapEnv: (token, env) => ({
       TOKEN: token,
-      DISCORD_TOKEN: token
+      DISCORD_TOKEN: token,
+      CLIENT_ID: env.COMMANDS_CLIENT_ID || ""
     })
   },
   {
@@ -20,10 +21,11 @@ const BOTS = [
     script: "bot.js",
     maxMemMb: 112,
     tokenEnv: "STATS_TOKEN",
-    mapEnv: (token) => ({
+    mapEnv: (token, env) => ({
       LATIOS_TOKEN: token,
       DISCORD_TOKEN: token,
-      TOKEN: token
+      TOKEN: token,
+      CLIENT_ID: env.STATS_CLIENT_ID || ""
     })
   },
   {
@@ -84,9 +86,16 @@ function startBot(bot) {
     return;
   }
 
+  // Clonar entorno base y borrar claves genéricas para evitar cruces entre bots
+  const baseEnv = { ...process.env };
+  delete baseEnv.TOKEN;
+  delete baseEnv.DISCORD_TOKEN;
+  delete baseEnv.LATIOS_TOKEN;
+  delete baseEnv.CLIENT_ID;
+
   const childEnv = {
-    ...process.env,
-    ...bot.mapEnv(token)
+    ...baseEnv,
+    ...bot.mapEnv(token, process.env)
   };
 
   console.log(`[LAUNCHER] 🚀 Iniciando ${bot.name} (${bot.dir}/${bot.script})...`);
