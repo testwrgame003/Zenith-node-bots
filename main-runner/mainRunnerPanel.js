@@ -8,7 +8,7 @@ const {
 } = require("discord.js");
 
 // 🔗 URL pública de tu servicio Main Runner en Railway (sin barra al final)
-const MAIN_RUNNER_URL = (process.env.MAIN_RUNNER_URL || "https://tu-main-runner.up.railway.app").replace(/\/$/, "");
+const MAIN_RUNNER_URL = (process.env.MAIN_RUNNER_URL || "https://main-runner-production-615bceb1.up.railway.app/").replace(/\/$/, "");
 
 function registerMainRunnerModule(client) {
   // 1. Comando de administrador (!setup-runner) para publicar el panel bilingüe (ES / EN)
