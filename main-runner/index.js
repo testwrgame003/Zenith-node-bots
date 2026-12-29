@@ -9,7 +9,7 @@ const {
   PermissionsBitField,
 } = require("discord.js");
 
-let RAW_URL = (process.env.MAIN_RUNNER_URL || "https://p01--mainrunnerservice--5dcyjpd8ds7l.code.run/").trim();
+let RAW_URL = (process.env.MAIN_RUNNER_URL || "https://p01--mainrunnerservice--5dcyjpd8ds7l.code.run").trim();
 if (!RAW_URL.startsWith("http://") && !RAW_URL.startsWith("https://")) RAW_URL = "https://" + RAW_URL;
 const MAIN_RUNNER_URL = RAW_URL.replace(/\/$/, "");
 
